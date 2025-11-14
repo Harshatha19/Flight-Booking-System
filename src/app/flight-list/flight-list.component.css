@@ -1,0 +1,43 @@
+.flight-list-container {
+    width: 100%;
+}
+
+.results-header {
+    margin-bottom: 20px;
+}
+
+.results-header h2 {
+    color: #333;
+    font-size: 20px;
+    margin: 0;
+}
+
+.flights-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.no-flights {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px dashed #ddd;
+}
+
+.empty-state {
+    text-align: center;
+}
+
+.empty-state h3 {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #999;
+    margin: 0;
+}

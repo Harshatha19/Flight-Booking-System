@@ -1,0 +1,50 @@
+<div class="flight-card" *ngIf="flight" (click)="onSelect()"></div>
+<div class="flight-header">
+    <div class="airline-info">
+        <h3 class="airline-name">{{ flight.airline }}</h3>
+        <p class="flight-number">{{ flight.flightNumber }}</p>
+    </div>
+    <div class="price">
+        <span class="currency">₹</span>
+        <span class="amount">{{ flight.price | number }}</span>
+    </div>
+</div>
+
+<div class="flight-details">
+    <div class="route">
+        <div class="departure">
+            <div class="city">{{ flight.from }}</div>
+            <div class="time">{{ flight.departureTime | date:'HH:mm' }}</div>
+            <div class="date">{{ flight.departureTime | date:'MMM dd' }}</div>
+        </div>
+
+        <div class="flight-info">
+            <div class="duration">
+                <span>{{ (flight.durationMinutes / 60) | number:'1.0-0' }}h {{ flight.durationMinutes % 60 }}m</span>
+            </div>
+            <div class="stops" [ngClass]="{'direct': flight.stops === 0}">
+                <span *ngIf="flight.stops === 0">Direct</span>
+                <span *ngIf="flight.stops === 1">1 Stop</span>
+                <span *ngIf="flight.stops > 1">{{ flight.stops }} Stops</span>
+            </div>
+        </div>
+
+        <div class="arrival">
+            <div class="city">{{ flight.to }}</div>
+            <div class="time">{{ flight.arrivalTime | date:'HH:mm' }}</div>
+            <div class="date">{{ flight.arrivalTime | date:'MMM dd' }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="flight-footer">
+    <div class="seats-info">
+        <span class="seats-available" [ngClass]="{'low-seats': flight.seatsAvailable <= 3}">
+            {{ flight.seatsAvailable }} seats left
+        </span>
+    </div>
+    <button class="select-btn" type="button">
+        Select Flight
+    </button>
+</div>
+</div>

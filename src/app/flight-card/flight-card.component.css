@@ -1,0 +1,151 @@
+.flight-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flight-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.flight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.airline-info h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.airline-info p {
+    margin: 4px 0 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.price {
+    text-align: right;
+}
+
+.price .currency {
+    font-size: 16px;
+    color: #666;
+}
+
+.price .amount {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.flight-details {
+    margin-bottom: 20px;
+}
+
+.route {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.departure,
+.arrival {
+    text-align: center;
+}
+
+.departure .city,
+.arrival .city {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.departure .time,
+.arrival .time {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1976d2;
+    margin: 4px 0;
+}
+
+.departure .date,
+.arrival .date {
+    font-size: 12px;
+    color: #666;
+}
+
+.flight-info {
+    text-align: center;
+    padding: 0 20px;
+}
+
+.duration {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.stops {
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: #f5f5f5;
+    color: #666;
+    font-size: 12px;
+}
+
+.stops.direct {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.flight-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.seats-available {
+    font-size: 14px;
+    color: #666;
+}
+
+.seats-available.low-seats {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.select-btn {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.select-btn:hover {
+    background: #1565c0;
+}
+
+@media (max-width: 768px) {
+    .route {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .flight-info {
+        padding: 10px 0;
+    }
+}

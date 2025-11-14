@@ -1,0 +1,20 @@
+<div class="flight-list-container">
+    <div class="results-header" *ngIf="flights && flights.length > 0">
+        <h2>{{ flights.length }} flight(s) found</h2>
+    </div>
+
+    <div class="flights-grid" *ngIf="flights && flights.length > 0; else empty">
+        <app-flight-card *ngFor="let flight of flights; trackBy: trackByFlightId" [flight]="flight"
+            (select)="onSelectFlight($event)">
+        </app-flight-card>
+    </div>
+
+    <ng-template #empty>
+        <div class="no-flights">
+            <div class="empty-state">
+                <h3>No flights found</h3>
+                <p>Try adjusting your search criteria</p>
+            </div>
+        </div>
+    </ng-template>
+</div>

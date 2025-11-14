@@ -1,0 +1,37 @@
+<div class="search-container">
+    <div class="search-form-container">
+        <h1>Search Flights</h1>
+        <form [formGroup]="form" class="search-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <input id="from" formControlName="from" placeholder="Departure city" aria-label="Departure city" />
+                </div>
+
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <input id="to" formControlName="to" placeholder="Destination city" aria-label="Destination city" />
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Departure Date</label>
+                    <input id="date" formControlName="date" type="date" aria-label="Departure date" />
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="search-results">
+        <div *ngIf="loading" class="loading-state">
+            <div class="spinner"></div>
+            <p>Searching flights...</p>
+        </div>
+
+        <div *ngIf="error" class="error-state">
+            <p>{{ error }}</p>
+        </div>
+
+        <app-flight-list [flights]="flight$ | async" (selectFlight)="onSelectFlight($event)">
+        </app-flight-list>
+    </div>
+</div>
